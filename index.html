@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Встреча 😊</title>
+<style>
+  body { 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+    max-width: 500px; 
+    margin: 20px auto; 
+    padding: 20px; 
+    background: #fdf6f9; 
+    color: #333;
+  }
+  h1 { color: #e83e8c; text-align: center; font-size: 1.5em; }
+  .question { 
+    background: white; 
+    padding: 20px; 
+    margin-bottom: 15px; 
+    border-radius: 12px; 
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05); 
+  }
+  label { 
+    display: block; 
+    padding: 8px 0; 
+    cursor: pointer; 
+    font-size: 1.05em;
+  }
+  input[type="text"], textarea { 
+    width: 100%; 
+    padding: 12px; 
+    border: 1px solid #ddd; 
+    border-radius: 8px; 
+    font-size: 16px; 
+    box-sizing: border-box; 
+    font-family: inherit;
+    margin-top: 10px;
+  }
+  textarea { resize: vertical; min-height: 80px; }
+  button { 
+    padding: 14px 25px; 
+    background: #e83e8c; 
+    color: white; 
+    border: none; 
+    border-radius: 8px; 
+    font-size: 18px; 
+    font-weight: bold; 
+    cursor: pointer; 
+    width: 100%; 
+    transition: background 0.3s;
+  }
+  button:hover { background: #d63384; }
+  button:disabled { background: #f0a5c5; cursor: not-allowed; }
+  .hidden { display: none !important; }
+  [data-fs-success] { 
+    background: #d4edda; 
+    color: #155724; 
+    padding: 20px; 
+    border-radius: 8px; 
+    text-align: center; 
+    font-size: 1.2em; 
+    font-weight: bold; 
+    margin-bottom: 20px;
+  }
+  [data-fs-error] { 
+    background: #f8d7da; 
+    color: #721c24; 
+    padding: 15px; 
+    border-radius: 8px; 
+    text-align: center; 
+    margin-bottom: 20px;
+  }
+</style>
+</head>
+<body>
+
+<h1>Давай встретимся 😊</h1>
+
+<div data-fs-success>✅ Спасибо! Жду нашей встречи! ❤️</div>
+<div data-fs-error>❌ Упс, что-то пошло не так. Проверь интернет.</div>
+
+<form id="date-form">
+  
+  <div class="question">
+    <p><b>Когда тебе было бы удобно встретиться?</b></p>
+    <input type="text" name="Когда_удобно" data-fs-field required placeholder="Например: в субботу после обеда">
+  </div>
+
+  <div class="question">
+    <p><b>Куда сходим?</b></p>
+    <label><input type="radio" name="Куда_сходим" value="Кино" data-fs-field required onchange="showDetails()"> 🎬 Кино</label>
+    <label><input type="radio" name="Куда_сходим" value="Театр" onchange="showDetails()"> 🎭 Театр</label>
+    <label><input type="radio" name="Куда_сходим" value="Парк" onchange="showDetails()"> 🌳 Парк</label>
+    <label><input type="radio" name="Куда_сходим" value="Свой вариант" onchange="showDetails()"> ✨ Свой вариант</label>
+  </div>
+
+  <!-- Поле "На что именно?" для кино/театра -->
+  <div class="question hidden" id="details-block">
+    <p><b>На что именно?</b> <span style="font-size: 0.9em; color: #666;">(необязательно)</span></p>
+    <input type="text" name="На_что_именно" data-fs-field placeholder="Например: новый фильм про...">
+  </div>
+
+  <!-- Поле "Свой вариант" -->
+  <div class="question hidden" id="custom-block">
+    <p><b>Твой вариант:</b></p>
+    <textarea name="Свой_вариант" data-fs-field required placeholder="Например: хочу в музей или на каток"></textarea>
+  </div>
+
+  <button type="submit" data-fs-submit-btn>Отправить</button>
+</form>
+
+<script>
+  window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
+  formspree('initForm', { formElement: '#date-form', formId: 'mnpvjdlr' });
+
+  function showDetails() {
+    const selected = document.querySelector('input[name="Куда_сходим"]:checked');
+    const detailsBlock = document.getElementById('details-block');
+    const customBlock = document.getElementById('custom-block');
+
+    if (!selected) return;
+
+    // Скрываем оба блока
+    detailsBlock.classList.add('hidden');
+    customBlock.classList.add('hidden');
+    
+    // Убираем обязательность
+    detailsBlock.querySelector('input').removeAttribute('required');
+    customBlock.querySelector('textarea').removeAttribute('required');
+
+    // Показываем нужный блок
+    if (selected.value === 'Кино' || selected.value === 'Театр') {
+      detailsBlock.classList.remove('hidden');
+    } else if (selected.value === 'Свой вариант') {
+      customBlock.classList.remove('hidden');
+      customBlock.querySelector('textarea').setAttribute('required', 'true');
+    }
+    // Для "Парк" ничего не показываем
+  }
+</script>
+<script src="https://unpkg.com/@formspree/ajax@1" defer></script>
+
+</body>
+</html>
