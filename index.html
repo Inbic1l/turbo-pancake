@@ -95,13 +95,11 @@
     <label><input type="radio" name="Куда_сходим" value="Свой вариант" onchange="showDetails()"> ✨ Свой вариант</label>
   </div>
 
-  <!-- Поле "На что именно?" для кино/театра -->
   <div class="question hidden" id="details-block">
     <p><b>На что именно?</b> <span style="font-size: 0.9em; color: #666;">(необязательно)</span></p>
     <input type="text" name="На_что_именно" data-fs-field placeholder="Например: новый фильм про...">
   </div>
 
-  <!-- Поле "Свой вариант" -->
   <div class="question hidden" id="custom-block">
     <p><b>Твой вариант:</b></p>
     <textarea name="Свой_вариант" data-fs-field required placeholder="Например: хочу в музей или на каток"></textarea>
@@ -112,7 +110,7 @@
 
 <script>
   window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
-  formspree('initForm', { formElement: '#date-form', formId: 'mnpvjdlr' });
+  formspree('initForm', { formElement: '#date-form', formId: 'xzegdvvk' });
 
   function showDetails() {
     const selected = document.querySelector('input[name="Куда_сходим"]:checked');
@@ -121,22 +119,18 @@
 
     if (!selected) return;
 
-    // Скрываем оба блока
     detailsBlock.classList.add('hidden');
     customBlock.classList.add('hidden');
     
-    // Убираем обязательность
     detailsBlock.querySelector('input').removeAttribute('required');
     customBlock.querySelector('textarea').removeAttribute('required');
 
-    // Показываем нужный блок
     if (selected.value === 'Кино' || selected.value === 'Театр') {
       detailsBlock.classList.remove('hidden');
     } else if (selected.value === 'Свой вариант') {
       customBlock.classList.remove('hidden');
       customBlock.querySelector('textarea').setAttribute('required', 'true');
     }
-    // Для "Парк" ничего не показываем
   }
 </script>
 <script src="https://unpkg.com/@formspree/ajax@1" defer></script>
