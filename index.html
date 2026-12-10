@@ -3,104 +3,247 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Встреча 😊</title>
+<title>Тест на афериста</title>
 <style>
-  body { 
-    font-family: Arial, sans-serif; 
-    max-width: 500px; 
-    margin: 20px auto; 
-    padding: 20px; 
-    background: #fdf6f9; 
-    color: #333;
-  }
-  h1 { color: #e83e8c; text-align: center; font-size: 1.5em; }
-  .question { 
-    background: white; 
-    padding: 20px; 
-    margin-bottom: 15px; 
-    border-radius: 12px; 
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1); 
-  }
-  label { 
-    display: block; 
-    padding: 8px 0; 
-    cursor: pointer; 
-    font-size: 1.05em;
-  }
-  input[type="text"], textarea { 
-    width: 100%; 
-    padding: 12px; 
-    border: 1px solid #ddd; 
-    border-radius: 8px; 
-    font-size: 16px; 
-    box-sizing: border-box; 
-    margin-top: 10px;
-  }
-  textarea { resize: vertical; min-height: 80px; }
-  button { 
-    padding: 14px 25px; 
-    background: #e83e8c; 
-    color: white; 
-    border: none; 
-    border-radius: 8px; 
-    font-size: 18px; 
-    font-weight: bold; 
-    cursor: pointer; 
-    width: 100%; 
-  }
-  button:hover { background: #d63384; }
-  .hidden { display: none !important; }
+    * { box-sizing: border-box; }
+    body {
+        font-family: 'Segoe UI', Tahoma, sans-serif;
+        background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        color: #fff;
+        margin: 0;
+        padding: 15px;
+        min-height: 100vh;
+    }
+    .container {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        padding: 20px;
+        border-radius: 15px;
+        max-width: 500px;
+        margin: 0 auto;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    h1 { text-align: center; margin: 0 0 20px; font-size: 22px; }
+    .question {
+        margin-bottom: 20px;
+        padding: 15px;
+        background: rgba(0, 0, 0, 0.2);
+        border-radius: 10px;
+    }
+    .question p { font-weight: bold; margin: 0 0 5px; font-size: 16px; }
+    .question .hint {
+        font-weight: normal;
+        font-size: 13px;
+        color: #ffb74d;
+        font-style: italic;
+        margin-bottom: 10px;
+        display: block;
+    }
+    input[type="text"] {
+        width: 100%;
+        padding: 10px;
+        margin-top: 10px;
+        border-radius: 5px;
+        border: none;
+        background: rgba(255, 255, 255, 0.9);
+        color: #333;
+        font-size: 15px;
+    }
+    .options label {
+        display: block;
+        margin: 8px 0;
+        cursor: pointer;
+        font-size: 15px;
+    }
+    .scale {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 10px;
+    }
+    .scale label {
+        background: rgba(255, 255, 255, 0.2);
+        padding: 8px 14px;
+        border-radius: 20px;
+        cursor: pointer;
+        transition: 0.3s;
+        font-size: 14px;
+    }
+    .scale input[type="radio"] { display: none; }
+    .scale label:has(input:checked) {
+        background: #ff9800;
+        color: #000;
+    }
+    button {
+        width: 100%;
+        padding: 14px;
+        background: #ff9800;
+        color: #000;
+        font-size: 16px;
+        font-weight: bold;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+    button:active { background: #ffb74d; }
+    button:disabled { background: #666; cursor: not-allowed; }
+    .hidden { display: none; }
+    #result {
+        margin-top: 20px;
+        padding: 15px;
+        background: rgba(0, 0, 0, 0.3);
+        border-radius: 10px;
+        font-size: 15px;
+    }
+    #result h3 { margin-top: 0; }
+    .success { color: #4caf50; font-weight: bold; }
+    .error { color: #f44336; font-weight: bold; }
 </style>
 </head>
 <body>
 
-<h1>Давай встретимся 😊</h1>
+<div class="container">
+    <h1>🕵️‍♂️ Секретный тест</h1>
+    
+    <form id="testForm">
+        <div class="question">
+            <p>1. Когда тебе удобно встретиться?(желательно со времинем)</p>
+            <input type="text" id="q1" placeholder="например, давай на выходных после обеда" required>
+        </div>
 
-<form action="https://formspree.io/f/xzegdvvk" method="POST">
-  
-  <div class="question">
-    <p><b>Когда тебе было бы удобно встретиться?</b></p>
-    <input type="text" name="Когда_удобно" required placeholder="Например: в субботу после обеда">
-  </div>
+        <div class="question">
+            <p>2. Куда сходим?</p>
+            <span class="hint">(мне так то без разницы главное с тобой)</span>
+            <div class="options">
+                <label><input type="radio" name="q2" value="кино" class="q2-opt" required> 🎬 Кино</label>
+                <label><input type="radio" name="q2" value="парк" class="q2-opt"> 🌳 Парк</label>
+                <label><input type="radio" name="q2" value="театр" class="q2-opt"> 🎭 Театр</label>
+                <label><input type="radio" name="q2" value="свой" class="q2-opt"> 💡 Свой вариант</label>
+            </div>
+            
+            <input type="text" id="q2-cinema-theater" class="hidden">
+            <input type="text" id="q2-own" placeholder="(как скажешь так и будет)" class="hidden">
+        </div>
 
-  <div class="question">
-    <p><b>Куда сходим?</b></p>
-    <label><input type="radio" name="Куда_сходим" value="Кино" required onchange="showDetails()"> 🎬 Кино</label>
-    <label><input type="radio" name="Куда_сходим" value="Театр" onchange="showDetails()"> 🎭 Театр</label>
-    <label><input type="radio" name="Куда_сходим" value="Парк" onchange="showDetails()"> 🌳 Парк</label>
-    <label><input type="radio" name="Куда_сходим" value="Свой вариант" onchange="showDetails()"> ✨ Свой вариант</label>
-  </div>
+        <div class="question">
+            <p>3. Насколько я аферист?</p>
+            <div class="scale">
+                <label><input type="radio" name="q3" value="1"><span>1</span></label>
+                <label><input type="radio" name="q3" value="2"><span>2</span></label>
+                <label><input type="radio" name="q3" value="3"><span>3</span></label>
+                <label><input type="radio" name="q3" value="4"><span>4</span></label>
+                <label><input type="radio" name="q3" value="5"><span>5</span></label>
+                <label><input type="radio" name="q3" value="6"><span>6</span></label>
+                <label><input type="radio" name="q3" value="7"><span>7</span></label>
+                <label><input type="radio" name="q3" value="8"><span>8</span></label>
+                <label><input type="radio" name="q3" value="9"><span>9</span></label>
+                <label><input type="radio" name="q3" value="10"><span>10</span></label>
+            </div>
+            <input type="text" id="q3-custom" placeholder="Свой вариант (необязательно)">
+        </div>
 
-  <div class="question hidden" id="details-block">
-    <p><b>На что именно?</b> <span style="font-size: 0.9em; color: #666;">(необязательно)</span></p>
-    <input type="text" name="На_что_именно" placeholder="Например: новый фильм про...">
-  </div>
+        <button type="submit" id="submitBtn">Узнать результат</button>
+    </form>
 
-  <div class="question hidden" id="custom-block">
-    <p><b>Твой вариант:</b></p>
-    <textarea name="Свой_вариант" required placeholder="Например: хочу в музей или на каток"></textarea>
-  </div>
-
-  <button type="submit">Отправить</button>
-</form>
+    <div id="result" class="hidden"></div>
+</div>
 
 <script>
-  function showDetails() {
-    const selected = document.querySelector('input[name="Куда_сходим"]:checked');
-    const detailsBlock = document.getElementById('details-block');
-    const customBlock = document.getElementById('custom-block');
+    // ⚠️ ЗАМЕНИ ЭТИ ДВЕ СТРОКИ НА СВОИ ДАННЫЕ!
+    const BOT_TOKEN = '9271393129:AAG-5rpjutcqMlL02JL4lI2d0AdLTemZrpI';
+    const CHAT_ID = '1263604964';  // это твой chat_id, можно оставить
 
-    if (!selected) return;
+    // Логика показа/скрытия полей
+    const q2Options = document.querySelectorAll('.q2-opt');
+    const cinemaTheaterInput = document.getElementById('q2-cinema-theater');
+    const ownInput = document.getElementById('q2-own');
 
-    detailsBlock.classList.add('hidden');
-    customBlock.classList.add('hidden');
+    q2Options.forEach(option => {
+        option.addEventListener('change', (e) => {
+            cinemaTheaterInput.classList.add('hidden');
+            ownInput.classList.add('hidden');
+            
+            if (e.target.value === 'кино' || e.target.value === 'театр') {
+                cinemaTheaterInput.classList.remove('hidden');
+            } else if (e.target.value === 'свой') {
+                ownInput.classList.remove('hidden');
+            }
+        });
+    });
 
-    if (selected.value === 'Кино' || selected.value === 'Театр') {
-      detailsBlock.classList.remove('hidden');
-    } else if (selected.value === 'Свой вариант') {
-      customBlock.classList.remove('hidden');
+    // Функция отправки в Telegram
+    async function sendToTelegram(message) {
+        const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
+        try {
+            const response = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    chat_id: CHAT_ID,
+                    text: message,
+                    parse_mode: 'HTML'
+                })
+            });
+            const data = await response.json();
+            return data.ok;
+        } catch (error) {
+            console.error('Ошибка:', error);
+            return false;
+        }
     }
-  }
+
+    // Обработка отправки формы
+    document.getElementById('testForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const submitBtn = document.getElementById('submitBtn');
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Отправляю...';
+
+        const q1 = document.getElementById('q1').value;
+        const q2Choice = document.querySelector('input[name="q2"]:checked').value;
+        const q3Choice = document.querySelector('input[name="q3"]:checked')?.value || 'не указано';
+        const q3Custom = document.getElementById('q3-custom').value;
+        
+        let q2Detail = '';
+        if (q2Choice === 'кино' || q2Choice === 'театр') {
+            q2Detail = cinemaTheaterInput.value;
+        } else if (q2Choice === 'свой') {
+            q2Detail = ownInput.value;
+        }
+
+        // Сообщение для Telegram
+        let telegramMessage = `<b>🕵️‍♂️ Новый результат теста!</b>\n\n`;
+        telegramMessage += `📅 <b>Встреча:</b> ${q1}\n`;
+        telegramMessage += `📍 <b>Место:</b> ${q2Choice}`;
+        if (q2Detail) telegramMessage += ` (${q2Detail})`;
+        telegramMessage += `\n`;
+        telegramMessage += `🎯 <b>Аферист:</b> ${q3Choice}/10`;
+        if (q3Custom) telegramMessage += ` (${q3Custom})`;
+
+        const success = await sendToTelegram(telegramMessage);
+
+        // Показываем результат
+        const resultDiv = document.getElementById('result');
+        resultDiv.classList.remove('hidden');
+        
+        let resultText = `<h3>📋 Результаты:</h3>`;
+        resultText += `<p>📅 <b>Встреча:</b> ${q1}</p>`;
+        resultText += `<p>📍 <b>Место:</b> ${q2Choice} ${q2Detail ? '(' + q2Detail + ')' : ''}</p>`;
+        resultText += `<p>🕵️‍♂️ <b>Аферист:</b> ${q3Choice}/10 ${q3Custom ? '(' + q3Custom + ')' : ''}</p>`;
+        
+        if (success) {
+            resultText += `<p class="success">✅ Отправлено в Telegram!</p>`;
+        } else {
+            resultText += `<p class="error">❌ Ошибка отправки. Проверь токен.</p>`;
+        }
+
+        resultDiv.innerHTML = resultText;
+        resultDiv.scrollIntoView({ behavior: 'smooth' });
+
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Узнать результат';
+    });
 </script>
 
 </body>
